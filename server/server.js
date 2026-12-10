@@ -1,24 +1,10 @@
-import express from "express";
-import cors from "cors";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
+import { createApp } from "./app.js";
 
 dotenv.config();
 
-const app = express();
-
-app.use(cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173"
-}));
-
-app.use(express.json());
-
-app.get("/", (req, res) => {
-    res.json({
-        message: "Welcome to Rento API"
-    });
-});
-
+const app = createApp();
 const PORT = process.env.PORT || 5000;
 
 async function startServer() {
