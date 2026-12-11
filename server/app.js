@@ -1,6 +1,7 @@
 import cors from "cors";
 import express from "express";
 import authRoutes from "./routes/authRoutes.js";
+import bikeRoutes from "./routes/bikeRoutes.js";
 
 export function createApp() {
     const app = express();
@@ -18,6 +19,7 @@ export function createApp() {
     });
 
     app.use("/api/auth", authRoutes);
+    app.use("/api/bikes", bikeRoutes);
 
     app.use((error, req, res, next) => {
         if (res.headersSent) {
