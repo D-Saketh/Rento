@@ -1,8 +1,16 @@
 import { Router } from "express";
 import { body } from "express-validator";
 import { login, register } from "../controllers/authController.js";
+import { protect } from "../middleware/authMiddleware.js";
 
 const router = Router();
+
+router.get("/me", protect, (req, res) => {
+    res.json({
+        id: req.user.id,
+        role: req.user.role
+    });
+});
 
 const validateEmail = body("email")
     .isString().withMessage("Email is required")
