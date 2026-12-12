@@ -1,96 +1,146 @@
 # Rento – Peer-to-Peer Bike Rental Platform
 
-Rento is a full-stack peer-to-peer bike rental platform that allows users to list their bikes for rent and book bikes listed by other users. It provides a simple rental workflow with role-based access control, bike approval, booking management, and date-overlap validation.
+A full-stack bike rental application built using the MERN stack (MongoDB, Express.js, React.js, and Node.js).
 
-The platform includes separate experiences for customers and administrators. Customers can browse available bikes, submit their own bikes for approval, and manage their bookings. Administrators can review bike submissions and manage rental bookings.
+Rento allows users to list their bikes for rent and book bikes listed by other users. The application provides a simple rental workflow with user authentication, bike management, administrative approval, and booking management.
 
-## Features
+The project was developed as part of the **Software Developer Intern Technical Assessment at Frigga Cloud Labs**, with Code0 used as an AI-assisted development tool.
+
+---
+
+## 1. Project Overview
+
+Finding and renting bikes through informal channels can make it difficult to manage availability, bookings, and rental requests.
+
+Rento addresses this by providing a centralized platform where:
+
+- Users can list their bikes for rent.
+- Other users can browse and book approved bikes.
+- Administrators can review submitted bikes.
+- Customers can manage their bookings.
+- Booking validation prevents conflicting reservations.
+
+The application has two primary user roles: Customer and Administrator.
+
+## 2. Features and Functionality
 
 ### Authentication and Authorization
+
 - User registration and login.
 - JWT-based authentication.
 - Protected routes for authenticated users.
-- Role-based access control for customers and administrators.
-- Persistent login sessions using browser session storage.
+- Role-based access control.
+- Session management using browser session storage.
+- Secure password hashing.
 - Logout and session cleanup.
 
 ### Bike Management
-- Browse approved bikes available for rent.
+
+- Browse publicly available bikes.
 - View individual bike details.
-- Submit a bike for rental.
-- View and manage bikes submitted by the logged-in user.
-- Update bike details.
-- Newly submitted or updated bikes require administrative approval.
-- Administrators can review pending bike submissions.
-- Administrators can approve or reject submitted bikes.
-- Only approved bikes are displayed in the public listings.
+- Submit bikes for rental.
+- View bikes submitted by the logged-in user.
+- Update owned bike listings.
+- Newly submitted and updated bikes require administrative approval.
+- Administrators can approve or reject bike submissions.
+- Only approved bikes appear in public listings.
 
 ### Booking Management
-- Book an approved bike by selecting rental dates.
-- Booking prices are calculated on the backend.
-- Prevent invalid rental date ranges.
-- Prevent overlapping bookings for the same bike.
+
+- Book approved bikes by selecting rental dates.
+- Backend-calculated booking prices.
+- Rental date validation.
+- Prevention of overlapping bookings.
 - View personal booking history.
 - Cancel eligible bookings.
-- Administrators can view and manage bookings.
+- Administrators can manage customer bookings.
 - Booking status management, including approval, rejection, and completion.
 - Booking history refreshes when the browser tab becomes visible again.
 
 ### Admin Dashboard
-- Access restricted to administrator accounts.
-- Review pending bike submissions.
+
+- Restricted administrator access.
+- View pending bike submissions.
 - Approve or reject bikes.
-- View and manage customer bookings.
-- Update booking statuses.
+- View customer bookings.
+- Manage booking statuses.
 
-### Validation and Security
-- Server-side validation of booking dates and pricing.
-- Ownership checks for bike and booking operations.
-- Protected administrative operations.
+### Validation and Error Handling
+
+- Server-side validation of booking dates.
+- Server-side price calculation.
+- Bike ownership validation.
+- Booking ownership validation.
+- Prevention of conflicting bookings.
+- Authentication and authorization middleware.
+- API error handling.
 - Separate rate limits for login and registration endpoints.
-- Centralized API error handling.
-- Environment-based configuration for sensitive values.
 
-## Technology Stack
+## 3. Technology Stack
 
-| Layer | Technologies |
+| Category | Technologies |
 |---|---|
 | Frontend | React.js, JavaScript, HTML5, CSS3 |
 | Build Tool | Vite |
 | Routing | React Router |
-| HTTP Requests | Axios |
+| HTTP Client | Axios |
 | Icons | Lucide React |
 | Backend | Node.js, Express.js |
-| Database | MongoDB, MongoDB Atlas |
+| Database | MongoDB Atlas |
 | ODM | Mongoose |
 | Authentication | JSON Web Tokens (JWT) |
-| Password Security | bcrypt |
-| API Style | REST APIs |
+| Password Hashing | bcrypt |
+| API Architecture | REST APIs |
 | Version Control | Git, GitHub |
+| AI Development Tool | Code0 VS Code Extension |
 
-## Project Architecture
+## 4. Application Architecture
 
 Rento follows a client-server architecture.
 
-- **Frontend:** React provides the user interface and communicates with the backend through REST APIs.
-- **Backend:** Express.js handles authentication, authorization, validation, business logic, and API requests.
-- **Database:** MongoDB stores user accounts, bike listings, and booking information.
-- **Authentication:** JWT tokens are used to authenticate users and protect restricted endpoints.
+### Frontend – React.js
 
-### Application Flow
+The frontend provides the user interface and handles:
 
-1. A user registers and logs in.
-2. The backend validates credentials and issues an authentication token.
-3. The frontend uses the token when making protected API requests.
+- User interactions and form validation.
+- Navigation and protected pages.
+- Authentication state.
+- API communication.
+- Bike listing and booking interfaces.
+- Customer and administrator dashboards.
+
+### Backend – Node.js and Express.js
+
+The backend handles:
+
+- REST API endpoints.
+- Authentication and authorization.
+- Business logic.
+- Request validation.
+- Booking calculations.
+- Bike and booking management.
+- Database operations.
+
+### Database – MongoDB
+
+MongoDB stores the application's data, including:
+
+- User accounts and roles.
+- Bike listings and approval statuses.
+- Booking information and rental statuses.
+
+### Application Workflow
+
+1. A customer registers and logs in.
+2. The backend authenticates the user and provides a JWT.
+3. The frontend uses the token for protected API requests.
 4. Customers browse approved bikes or submit their own bikes.
-5. Administrators review submitted bikes and approve or reject them.
-6. Customers book approved bikes for selected dates.
-7. The backend validates the booking and checks for date conflicts before saving it.
+5. Administrators review and approve or reject submitted bikes.
+6. Customers book approved bikes for selected rental dates.
+7. The backend validates the dates, calculates the price, and checks for overlapping bookings.
 8. Customers and administrators manage bookings according to their permissions.
 
-## Project Structure
-
-The project is organized into separate frontend and backend applications.
+### Project Structure
 
 ```text
 Rento/
@@ -121,58 +171,102 @@ Rento/
 └── README.md
 ```
 
-## Getting Started
+## 5. Screenshots and Application Demonstration
 
-Follow these instructions to run Rento locally.
+The following sections are reserved for application screenshots.
+
+Add your screenshots to a folder such as `docs/screenshots/` and replace the placeholders with their actual file paths.
+
+### Home Page
+
+<!-- Add home page screenshot here -->
+
+![Rento Home Page](docs/screenshots/home.png)
+
+### User Authentication
+
+<!-- Add login and registration screenshots here -->
+
+![Login Page](docs/screenshots/login.png)
+
+![Registration Page](docs/screenshots/register.png)
+
+### Bike Listings
+
+<!-- Add bike listing screenshot here -->
+
+![Bike Listings](docs/screenshots/bikes.png)
+
+### Bike Details and Booking
+
+<!-- Add bike details and booking screenshot here -->
+
+![Bike Details and Booking](docs/screenshots/booking.png)
+
+### Customer Dashboard
+
+<!-- Add customer dashboard screenshot here -->
+
+![Customer Dashboard](docs/screenshots/customer-dashboard.png)
+
+### Admin Dashboard
+
+<!-- Add administrator dashboard screenshot here -->
+
+![Admin Dashboard](docs/screenshots/admin-dashboard.png)
+
+### Demonstration
+
+**Live Application:** Add deployment URL if available.
+
+**Demo Video:** Add demonstration link if available.
+
+## 6. Setup and Installation
 
 ### Prerequisites
 
-Install the following before starting:
+Ensure the following are installed:
 
-- Node.js and npm
-- MongoDB Atlas account or a local MongoDB instance
+- Node.js
+- npm
+- MongoDB Atlas account or local MongoDB instance
 - Git
 
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/D-Saketh/Rento.git
+
 cd Rento
 ```
 
-### 2. Install Backend Dependencies
+### Step 2: Install Backend Dependencies
 
 ```bash
 npm --prefix server install
 ```
 
-### 3. Configure Backend Environment Variables
+### Step 3: Configure Backend Environment Variables
 
 Create a `.env` file inside the `server` directory.
 
 ```env
 PORT=5001
-
 MONGO_URI=your_mongodb_connection_string
-
 CLIENT_URL=http://localhost:5173
-
 JWT_SECRET=your_secure_random_secret
-
 JWT_EXPIRES_IN=7d
 ```
 
-Replace the MongoDB connection string with your own database connection string.
+Replace the example values with your own configuration.
 
-Generate a secure JWT secret rather than using the example value.
-
-### 4. Install Frontend Dependencies
+### Step 4: Install Frontend Dependencies
 
 ```bash
 npm --prefix client install
 ```
 
-### 5. Configure Frontend Environment Variables
+### Step 5: Configure Frontend Environment Variables
 
 Create a `.env` file inside the `client` directory.
 
@@ -181,9 +275,9 @@ VITE_API_BASE_URL=/api
 VITE_DEV_API_TARGET=http://localhost:5001
 ```
 
-The frontend uses the `/api` prefix, and the Vite development proxy forwards API requests to the backend.
+The Vite development proxy forwards API requests to the backend.
 
-### 6. Start the Backend
+### Step 6: Start the Backend
 
 Open a terminal in the project root:
 
@@ -191,33 +285,31 @@ Open a terminal in the project root:
 npm --prefix server run dev
 ```
 
-The backend should run at:
+The backend runs at:
 
 ```text
 http://localhost:5001
 ```
 
-### 7. Start the Frontend
+### Step 7: Start the Frontend
 
-Open another terminal in the project root:
+Open another terminal:
 
 ```bash
 npm --prefix client run dev
 ```
 
-Open the application in your browser:
+Open the application:
 
 ```text
 http://localhost:5173
 ```
 
-## User Roles
-
-Rento supports two roles:
+## 7. User Roles
 
 ### Customer
 
-A customer can:
+Customers can:
 
 - Register and log in.
 - Browse approved bikes.
@@ -231,7 +323,7 @@ A customer can:
 
 ### Administrator
 
-An administrator can:
+Administrators can:
 
 - Access the admin dashboard.
 - View pending bike submissions.
@@ -240,102 +332,213 @@ An administrator can:
 - Approve or reject bookings.
 - Mark eligible bookings as completed.
 
-Administrative access is assigned separately from public registration. Users cannot select the administrator role during registration.
+Administrator privileges are assigned separately. Public registration does not allow users to select the administrator role.
 
-## Booking Validation
+## 8. Booking Validation and Business Logic
 
-Booking validation is handled by the backend to maintain consistency and prevent invalid reservations.
+Booking validation is performed on the backend to maintain data consistency.
 
-The backend handles:
+The application handles:
 
 - Required rental dates.
-- Date-only validation using UTC.
-- Rejection of invalid date ranges.
+- UTC date-only validation.
+- Invalid rental date ranges.
 - Server-side price calculation.
 - Booking ownership validation.
 - Bike availability validation.
-- Overlapping booking prevention.
+- Overlapping booking prevention during booking creation and approval.
 
 The frontend does not determine the final booking price. The backend calculates and stores the booking amount.
 
-## API Overview
+## 9. API Overview
 
-The backend exposes REST API endpoints under the `/api` prefix.
+All backend endpoints use the `/api` prefix.
 
-| Resource | Method | Endpoint | Purpose |
+| Resource | Method | Endpoint | Description |
 |---|---|---|---|
 | Authentication | POST | `/api/auth/register` | Register a customer |
-| Authentication | POST | `/api/auth/login` | Authenticate a user |
-| Authentication | GET | `/api/auth/me` | Retrieve the authenticated user |
-| Bikes | GET | `/api/bikes` | Retrieve publicly available bikes |
-| Bikes | GET | `/api/bikes/:id` | Retrieve bike details |
-| Bikes | GET | `/api/bikes/mine` | Retrieve the logged-in user's bikes |
-| Bikes | GET | `/api/bikes/pending` | Retrieve pending bikes for administrators |
+| Authentication | POST | `/api/auth/login` | User login |
+| Authentication | GET | `/api/auth/me` | Get authenticated user |
+| Bikes | GET | `/api/bikes` | Get approved bikes |
+| Bikes | GET | `/api/bikes/:id` | Get bike details |
+| Bikes | GET | `/api/bikes/mine` | Get current user's bikes |
+| Bikes | GET | `/api/bikes/pending` | Get pending bikes for administrators |
 | Bikes | POST | `/api/bikes` | Submit a bike |
 | Bikes | PUT | `/api/bikes/:id` | Update an owned bike |
 
-Booking operations include creating bookings, retrieving personal booking history, cancelling eligible bookings, and administrative booking management.
+The booking API also supports booking creation, personal booking history, cancellation, and administrative booking management.
 
-All protected endpoints require authentication. Administrative endpoints additionally require the administrator role.
+Protected endpoints require authentication. Administrative operations additionally require the administrator role.
 
-## Testing
+## 10. Testing and Debugging
 
-The backend includes automated tests for important application workflows and validation rules.
+The project includes automated backend tests covering authentication, bike management, booking workflows, and validation.
 
-Run backend tests:
+### Run Backend Tests
 
 ```bash
 npm --prefix server test
 ```
 
-Run frontend linting:
+### Run Frontend Linting
 
 ```bash
 npm --prefix client run lint
 ```
 
-Create a production frontend build:
+### Create Production Build
 
 ```bash
 npm --prefix client run build
 ```
 
-Check Git whitespace and patch errors:
+### Check Git Changes
 
 ```bash
 git diff --check
 ```
 
-The latest reported verification results:
+### Latest Verification Results
 
-- Backend: 53 tests passed.
-- Frontend lint: passed.
-- Frontend production build: passed.
-- Git diff check: passed.
+| Verification | Result |
+|---|---|
+| Backend automated tests | 53 passed |
+| Frontend lint | Passed |
+| Frontend production build | Passed |
+| Git diff check | Passed |
 
-## Environment and Security Notes
+These are the latest reported development verification results.
 
-- Keep `.env` files out of version control.
-- Never commit database credentials or JWT secrets.
-- Configure MongoDB connection access appropriately.
-- Do not expose administrator privileges through public registration.
-- Keep authentication and authorization checks on the backend.
-- Use HTTPS when deploying the application.
+## 11. AI Development Experience – Code0
 
-## Future Improvements
+Code0 was used as an AI-assisted development tool during the development of Rento.
 
-Potential improvements for future versions include:
+It helped with understanding the existing codebase, planning implementation steps, developing components, integrating APIs, debugging issues, and adding regression tests.
+
+The development process involved reviewing the existing implementation, generating an implementation plan, reviewing the proposed changes, and then verifying the results.
+
+### Five Development Activities Using Code0
+
+#### 1. Project Understanding and Development Planning
+
+**Task:** Understand the existing application structure and plan the development of the MERN application.
+
+**How Code0 helped:**
+- Inspected the existing frontend and backend structure.
+- Helped identify the required implementation steps.
+- Assisted in organizing development into smaller phases.
+- Helped identify dependencies between frontend and backend functionality.
+
+**Independent verification:**
+- Reviewed the proposed implementation plan.
+- Checked the existing project structure and requirements.
+- Confirmed that the planned changes matched the assessment scope.
+
+**Outcome:** Established a structured development workflow without introducing unnecessary architecture.
+
+#### 2. Authentication and Role-Based Access Control
+
+**Task:** Integrate user authentication and protected routes.
+
+**How Code0 helped:**
+- Assisted with frontend authentication context.
+- Helped integrate login and registration with backend APIs.
+- Assisted with JWT-based session handling.
+- Helped implement protected customer and administrator routes.
+
+**Independent verification:**
+- Tested customer registration and login.
+- Verified protected route behavior.
+- Checked logout and session handling.
+- Tested administrator-only access.
+
+**Outcome:** Integrated authentication and role-based access into the application.
+
+#### 3. Bike Management and Administrative Approval
+
+**Task:** Connect bike management functionality between React and Express.
+
+**How Code0 helped:**
+- Assisted with bike API integration.
+- Helped connect bike listing and detail pages.
+- Assisted with customer bike submission and updates.
+- Helped implement the administrative bike review workflow.
+
+**Independent verification:**
+- Submitted bikes using a customer account.
+- Verified that pending bikes were not publicly visible.
+- Tested administrator approval and rejection.
+- Verified that approved bikes appeared in public listings.
+
+**Outcome:** Completed the bike submission, review, and approval workflow.
+
+#### 4. Booking Management and Validation
+
+**Task:** Implement the customer and administrator booking workflows.
+
+**How Code0 helped:**
+- Assisted with booking API integration.
+- Helped connect booking creation and booking history.
+- Assisted with booking status management.
+- Helped identify and implement date-overlap validation requirements.
+
+**Independent verification:**
+- Tested booking creation.
+- Checked server-calculated pricing.
+- Tested overlapping date rejection.
+- Verified booking approval and customer booking history.
+
+**Outcome:** Implemented booking management with backend validation and administrative controls.
+
+#### 5. Debugging, Security Review, and Automated Testing
+
+**Task:** Review the application and improve reliability before submission.
+
+**How Code0 helped:**
+- Assisted in investigating API integration issues.
+- Helped review authentication and authorization logic.
+- Assisted with login rate-limiting improvements.
+- Helped add regression tests for booking and authentication behavior.
+- Assisted with reviewing frontend and backend changes.
+
+**Independent verification:**
+- Ran backend automated tests.
+- Ran frontend linting.
+- Generated the production frontend build.
+- Reviewed Git changes and checked for patch errors.
+- Manually tested the major application workflows.
+
+**Outcome:** Completed the final verification with 53 passing backend tests, successful frontend linting, and a successful production build.
+
+### My Experience Using Code0
+
+Using Code0 helped speed up development and made it easier to work through different parts of the MERN stack.
+
+Rather than accepting generated changes without review, I used an iterative approach: understand the existing implementation, review the proposed changes, approve the implementation, and verify the result through code inspection and testing.
+
+This helped me understand the application structure, API interactions, authentication flow, booking logic, and debugging process more effectively.
+
+## 12. Known Limitations
+
+- The current application focuses on the core bike rental workflow.
+- Online payment integration is not included.
+- Email notifications are not included.
+- Bike image upload and external image storage are not included.
+- Advanced location-based search is not included.
+- Deployment and production hosting should be configured separately.
+
+## 13. Future Enhancements
+
+Potential improvements include:
 
 - Bike image upload and storage.
-- Search and filtering by bike location and specifications.
+- Search and filtering by location and specifications.
 - Improved booking availability calendar.
 - Email notifications for booking updates.
 - Online payment integration.
-- Deployment with a public demo URL.
+- Deployment with a public demonstration URL.
 
-These are potential extensions and are not required for the current implementation.
-
-## Author
+## 14. Author
 
 **Saketh Ram Darimireddy**
 
