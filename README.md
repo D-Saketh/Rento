@@ -181,7 +181,8 @@ Add your screenshots to a folder such as `docs/screenshots/` and replace the pla
 
 <!-- Add home page screenshot here -->
 
-![Rento Home Page](docs/screenshots/home.png)
+![Rento Home Page](docs/screenshots/home.png)![Uploading Screenshot 2026-12-12 at 3.09.32 PM.png…]()
+
 
 ### User Authentication
 
