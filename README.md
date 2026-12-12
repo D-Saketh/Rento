@@ -173,54 +173,39 @@ Rento/
 
 ## 5. Screenshots and Application Demonstration
 
-The following sections are reserved for application screenshots.
-
-Add your screenshots to a folder such as `docs/screenshots/` and replace the placeholders with their actual file paths.
+The following screenshots showcase the main user and administrator interfaces of Rento.
 
 ### Home Page
 
-<!-- Add home page screenshot here -->
-
-![Rento Home Page](docs/screenshots/home.png)![Uploading Screenshot 2026-12-12 at 3.09.32 PM.png…]()
-
+![Rento Home Page](rento_screenshot/UserHomeScreen.png)
 
 ### User Authentication
 
-<!-- Add login and registration screenshots here -->
+**Login Page**
 
-![Login Page](docs/screenshots/login.png)
+![Login Page](rento_screenshot/Login.png)
 
-![Registration Page](docs/screenshots/register.png)
+**Registration Page**
+
+![Registration Page](rento_screenshot/SignUp.png)
 
 ### Bike Listings
 
-<!-- Add bike listing screenshot here -->
+![Bike Listings](rento_screenshot/BikeListings.png)
 
-![Bike Listings](docs/screenshots/bikes.png)
+### Booking Management
 
-### Bike Details and Booking
-
-<!-- Add bike details and booking screenshot here -->
-
-![Bike Details and Booking](docs/screenshots/booking.png)
-
-### Customer Dashboard
-
-<!-- Add customer dashboard screenshot here -->
-
-![Customer Dashboard](docs/screenshots/customer-dashboard.png)
+![Booking Request](rento_screenshot/BookingRequest.png)
 
 ### Admin Dashboard
 
-<!-- Add administrator dashboard screenshot here -->
-
-![Admin Dashboard](docs/screenshots/admin-dashboard.png)
+![Admin Dashboard](rento_screenshot/AdminDashBoard.png)
 
 ### Demonstration
 
-**Live Application:** Add deployment URL if available.
+**Live Application:** Coming soon.
 
-**Demo Video:** Add demonstration link if available.
+**Demo Video:** Coming soon.
 
 ## 6. Setup and Installation
 
