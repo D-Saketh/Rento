@@ -205,7 +205,7 @@ The following screenshots showcase the main user and administrator interfaces of
 
 **Live Application:** Coming soon.
 
-[**Demo Video:**](https://drive.google.com/file/d/1XaJaa7D8RI5LtLwook5uGdlMLdg65rdc/view?usp=sharing)
+**Demo Zip File:** https://drive.google.com/file/d/1rExh1tS5dK0fu1v4eksjxvv4lS5C9pM-/view?usp=sharing
 
 ## 6. Setup and Installation
 
